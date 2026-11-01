@@ -253,3 +253,27 @@ def test_zip_code_property_tax_lookup(app_server, visual_page):
     severe_errors = [e for e in page.console_errors if "error" in e.lower() and "favicon" not in e.lower()]
     assert len(severe_errors) == 0, f"Unexpected errors during zip lookup: {severe_errors}"
 
+
+def test_shorter_term_insight_card(app_server, visual_page):
+    """
+    Test 8: Verifies that the 'What if you chose a shorter term?' insight card
+    displays 'Monthly PITI' (not Monthly P&I) and calculates the delta relative to total PITI.
+    """
+    page = visual_page
+    page.goto(f"{app_server}/index.html", wait_until="networkidle")
+
+    card = page.locator("#cardInsightLoanTerm")
+    assert card.is_visible()
+
+    # Verify metric label is 'Monthly PITI'
+    piti_label = card.locator(".insight-metrics .insight-metric-label").first.inner_text().strip()
+    assert piti_label == "Monthly PITI"
+
+    # Verify calculation for 30-yr -> 20-yr at defaults ($400k home, 20% down, 6.75%, $333 tax, $100 ins, $0 HOA)
+    monthly_val = page.locator("#ins3Monthly").inner_text()
+    assert "$3,035" in monthly_val
+    assert "+13.1%" in monthly_val
+
+    page.save_screenshot("test_shorter_term_insight.png")
+
+

@@ -355,7 +355,7 @@ Cards update in real-time whenever any input changes (same debounce as the main 
 - **Hypothetical parameter**: `loanTerm_hyp` = the next standard term shorter than the current selection.
   - 30 yr → 20 yr; 25 yr → 15 yr; 20 yr → 15 yr; 15 yr → 10 yr; 10 yr → hidden (already shortest).
 - **Displayed metrics**:
-  - Monthly P&I and delta (will always be higher — shown in amber to indicate a trade-off, not purely good or bad).
+  - Monthly PITI and delta (will always be higher — shown in amber to indicate a trade-off, not purely good or bad).
   - Total Interest Paid and delta (will always be a saving — shown in green).
   - Secondary note: "You'd own your home X years sooner."
 - **Rationale**: This is one of the most common questions borrowers have — "should I do a 15-year instead of a 30-year?" — and surfacing it automatically adds immediate decision-making value.

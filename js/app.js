@@ -863,17 +863,17 @@
     if (shorterTerm) {
       els.cardLoanTerm.style.display = 'flex';
       const hyp3 = window.MortgageCalculator.computeScenario(AppState, { loanTermYears: shorterTerm });
-      const deltaPI = hyp3.summary.scheduledMonthlyPI - baseSummary.scheduledMonthlyPI;
-      const deltaPIPct = baseSummary.scheduledMonthlyPI > 0 ? (deltaPI / baseSummary.scheduledMonthlyPI) * 100 : 0;
+      const deltaPiti = hyp3.summary.monthlyPitiWithHoa - baseSummary.monthlyPitiWithHoa;
+      const deltaPitiPct = baseSummary.monthlyPitiWithHoa > 0 ? (deltaPiti / baseSummary.monthlyPitiWithHoa) * 100 : 0;
       const deltaInterest = hyp3.summary.totalInterestPaid - baseSummary.totalInterestPaid;
       const deltaInterestPct = baseSummary.totalInterestPaid > 0 ? (deltaInterest / baseSummary.totalInterestPaid) * 100 : 0;
 
       document.getElementById('ins3TermLabel').textContent = `${shorterTerm}-Year Term`;
-      document.getElementById('ins3Monthly').innerHTML = `${fmtCurrency(hyp3.summary.scheduledMonthlyPI)} <span class="delta-tag delta-tradeoff">+${deltaPIPct.toFixed(1)}%</span>`;
+      document.getElementById('ins3Monthly').innerHTML = `${fmtCurrency(hyp3.summary.monthlyPitiWithHoa)} <span class="delta-tag delta-tradeoff">+${deltaPitiPct.toFixed(1)}%</span>`;
       document.getElementById('ins3Interest').innerHTML = `${fmtCurrency(hyp3.summary.totalInterestPaid)} <span class="delta-tag delta-save">${deltaInterestPct.toFixed(1)}%</span>`;
 
       const yrsSooner = AppState.loanTermYears - shorterTerm;
-      document.getElementById('ins3Note').textContent = `Higher monthly payment (+${fmtCurrency(deltaPI)}/mo), but saves ${fmtCurrency(Math.abs(deltaInterest))} in total interest and you own your home ${yrsSooner} years sooner.`;
+      document.getElementById('ins3Note').textContent = `Higher monthly payment (+${fmtCurrency(deltaPiti)}/mo), but saves ${fmtCurrency(Math.abs(deltaInterest))} in total interest and you own your home ${yrsSooner} years sooner.`;
     } else {
       els.cardLoanTerm.style.display = 'none';
     }
